@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Pelanggan - WiFi Voucher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="container">
+    <!-- Header dengan Toggle Tema & Jam -->
+    <div class="header-bar">
+      <button id="toggleTheme" class="btn-theme">🌙</button>
+      <div class="jam-card">
+        <span id="jamSekarang"></span>
+      </div>
+    </div>
+
+    <h1>🏷️ Ambil Voucher Langganan</h1>
+    
+    <!-- Form Ambil Voucher -->
+    <div class="card">
+      <p class="info">✅ Setiap ambil voucher: <strong>Utang Rp4.000</strong> (lunas nanti ke admin)</p>
+      <p class="info">⏱️ Hanya bisa 1x dalam 24 jam</p>
+      
+      <label>Nama Pelanggan</label>
+      <input type="text" id="namaPelanggan" placeholder="Contoh: ">
+      
+      <label>PIN</label>
+      <input type="text" id="pinPelanggan" placeholder="PIN (4-6 digit)">
+      
+      <button id="btnAmbilVoucher" class="btn-primary">🎫 Ambil Voucher</button>
+      <div id="message"></div>
+    </div>
+
+    <!-- Form Login Lihat Password -->
+    <div class="card">
+      <h2>🔐 Login & Lihat Password WiFi</h2>
+      <p class="info">Masukkan Nama dan PIN yang sudah dikirim owner</p>
+      
+      <label>Nama</label>
+      <input type="text" id="loginNama" placeholder="Nama">
+      
+      <label>PIN</label>
+      <input type="text" id="loginPin" placeholder="PIN">
+      
+      <button id="btnLogin" class="btn-secondary">Login & Lihat Password WiFi</button>
+      
+      <div id="wifiInfo" class="wifi-box"></div>
+      
+      <div id="copyContainer" style="display:none;">
+        <button id="btnCopyPassword" class="btn-copy">📋 Salin Password ke WA</button>
+        <p class="peringatan">⚠️ <strong>PENTING!</strong> Simpan password ini di WA atau catatan, biar ga lupa!</p>
+      </div>
+    </div>
+
+    <!-- STRUK SECTION -->
+    <div id="strukSection" style="display:none;">
+      <div class="card struk-card">
+        <h2>🧾 STRUK VOUCHER WiFi</h2>
+        <div id="strukContent"></div>
+        <button id="btnCopyStruk" class="btn-primary">📋 Copy Struk</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

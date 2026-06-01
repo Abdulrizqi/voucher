@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Kasir - WiFi Voucher Fisik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="container">
+    <!-- Header -->
+    <div class="header-bar">
+      <button id="toggleTheme" class="btn-theme">🌙</button>
+      <div class="jam-card">
+        <span id="jamSekarang"></span>
+      </div>
+    </div>
+
+    <h1>💵 Penjualan Voucher Fisik (Cash)</h1>
+    
+    <div class="card">
+      <p class="info">💰 Keuntungan per voucher = <strong>Rp4.000</strong> (Modal Rp3.000, Jual Rp4.000)</p>
+      <p class="info">📦 Setiap jual, stok fisik berkurang. Lo catet dulu di sini, baru kasih kertas ke pembeli.</p>
+      
+      <label>Nama Pembeli</label>
+      <input type="text" id="namaPembeli" placeholder="Contoh: Van, Budi, dll">
+      
+      <label>Jumlah Voucher</label>
+      <input type="number" id="jumlahVoucher" value="1" min="1" step="1">
+      
+      <button id="btnJualCash" class="btn-primary">✅ Jual Voucher (Rp4.000 x jumlah)</button>
+      <div id="cashMessage"></div>
+    </div>
+    
+    <div class="card">
+      <h3>📊 STOK VOUCHER FISIK</h3>
+      <div style="text-align: center; font-size: 2rem; font-weight: bold; margin: 10px 0;">
+        <span id="stokFisik">0</span> lembar
+      </div>
+      <div class="form-row">
+        <input type="number" id="tambahStok" placeholder="Tambah stok (lembar)">
+        <button id="btnTambahStokFisik" class="btn-secondary">➕ Tambah Stok Fisik</button>
+      </div>
+      <p class="info">📌 Setiap lo beli kertas voucher baru dari pusat, lo tambah stok di sini.</p>
+    </div>
+
+    <div class="card">
+      <h3>📜 Riwayat Penjualan Cash</h3>
+      <div id="riwayatCashList" style="max-height: 250px; overflow-y: auto;"></div>
+    </div>
+  </div>
+  <script src="script-cash.js"></script>
+</body>
+</html>

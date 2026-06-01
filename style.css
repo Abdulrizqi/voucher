@@ -1,0 +1,427 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ========== DARK MODE (DEFAULT) ========== */
+body.dark-mode {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+body.dark-mode .card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+body.dark-mode input {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+body.dark-mode input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+body.dark-mode .wifi-box {
+  background: #1e2a32;
+  color: white;
+}
+
+body.dark-mode .struk-card {
+  background: #1e1e1e;
+  color: white;
+  border-color: gold;
+}
+
+body.dark-mode .struk-card h2 {
+  color: white;
+}
+
+body.dark-mode .struk-content {
+  background: #2a2a2a;
+  color: #ddd;
+}
+
+body.dark-mode .login-box {
+  background: #1e2a32;
+  color: white;
+}
+
+/* ========== LIGHT MODE ========== */
+body.light-mode {
+  background: linear-gradient(135deg, #f5f7fa, #e4e8f0, #dce3ec);
+  color: #1a1a2e;
+}
+
+body.light-mode .card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+body.light-mode input {
+  background: rgba(0,0,0,0.05);
+  color: #1a1a2e;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+body.light-mode input::placeholder {
+  color: rgba(0,0,0,0.4);
+}
+
+body.light-mode .wifi-box {
+  background: #e8e8e8;
+  color: #1a1a2e;
+}
+
+body.light-mode .struk-card {
+  background: white;
+  color: black;
+  border-color: #ffb347;
+}
+
+body.light-mode .struk-card h2 {
+  color: black;
+}
+
+body.light-mode .struk-content {
+  background: #f0f0f0;
+  color: #333;
+}
+
+body.light-mode .info {
+  background: rgba(0,0,0,0.05);
+}
+
+body.light-mode .login-box {
+  background: white;
+  color: black;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ========== LOGIN ADMIN ========== */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+body.dark-mode .login-overlay {
+  background: rgba(0,0,0,0.9);
+}
+
+body.light-mode .login-overlay {
+  background: rgba(0,0,0,0.8);
+}
+
+.login-box {
+  padding: 40px;
+  border-radius: 28px;
+  text-align: center;
+  width: 90%;
+  max-width: 350px;
+}
+
+.login-box h2 {
+  margin-bottom: 25px;
+}
+
+.login-box input {
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 5px;
+}
+
+/* ========== HEADER ========== */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-theme {
+  width: 50px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 60px;
+  padding: 12px;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.jam-card {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 60px;
+  padding: 12px 20px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+body.light-mode .jam-card {
+  background: rgba(0,0,0,0.05);
+}
+
+/* ========== CARD & UTILITY ========== */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+.card {
+  border-radius: 28px;
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 12px;
+  border-radius: 60px;
+  border: none;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+button {
+  background: linear-gradient(135deg, #ffb347, #ff8c00);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00c6fb, #005bea);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.btn-copy {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.btn-theme {
+  background: rgba(255,255,255,0.2);
+  width: auto;
+}
+
+.info {
+  background: rgba(0,0,0,0.3);
+  padding: 10px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.peringatan {
+  background: #ff880055;
+  padding: 10px;
+  border-radius: 16px;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+  border-left: 4px solid #ffaa00;
+}
+
+.wifi-box {
+  padding: 14px;
+  border-radius: 20px;
+  font-family: monospace;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 10px;
+  word-break: break-all;
+}
+
+/* ========== STATS ========== */
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: rgba(0,0,0,0.5);
+  flex: 1;
+  padding: 16px;
+  border-radius: 24px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+body.light-mode .stat-card {
+  background: rgba(0,0,0,0.08);
+}
+
+/* ========== PELANGGAN GRID ========== */
+.pelanggan-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.pelanggan-item {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 15px;
+  width: calc(33.33% - 15px);
+  min-width: 180px;
+  transition: 0.2s;
+}
+
+body.light-mode .pelanggan-item {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.pelanggan-item button {
+  width: auto;
+  margin: 5px 5px 0 0;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+}
+
+/* ========== GELEMBUNG STOK ========== */
+.gelembung-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.gelembung {
+  background: linear-gradient(135deg, #00c6fb, #005bea);
+  border-radius: 60px;
+  padding: 10px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: monospace;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.gelembung:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+body.light-mode .gelembung {
+  background: linear-gradient(135deg, #00c6fb, #005bea);
+  color: white;
+}
+
+/* ========== STRUK ========== */
+.struk-card {
+  border: 2px solid gold;
+}
+
+.struk-content {
+  font-family: monospace;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 650px) {
+  .stats {
+    flex-direction: column;
+  }
+  
+  .pelanggan-item {
+    width: calc(50% - 15px);
+  }
+  
+  .header-bar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 450px) {
+  .pelanggan-item {
+    width: 100%;
+  }
+  
+  .gelembung-grid {
+    justify-content: center;
+  }
+  
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .form-row input, .form-row button {
+    margin: 0;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-row input {
+  flex: 2;
+}
+
+.form-row button {
+  flex: 1;
+}
+
+code {
+  background: rgba(0,0,0,0.3);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-family: monospace;
+}

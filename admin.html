@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - WiFi Voucher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <!-- HALAMAN LOGIN ADMIN (muncul duluan) -->
+  <div id="adminLogin" class="login-overlay">
+    <div class="login-box">
+      <h2>🔐 ADMIN LOGIN</h2>
+      <input type="password" id="adminPassword" placeholder="Masukkan Password">
+      <button id="btnAdminLogin" class="btn-primary">MASUK</button>
+      <div id="loginError" style="color: #ff6666; margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- KONTEN ADMIN (hanya muncul setelah login) -->
+  <div id="adminContent" style="display:none;">
+    <div class="container">
+      <!-- Header dengan Toggle Tema & Jam -->
+      <div class="header-bar">
+        <button id="toggleTheme" class="btn-theme">🌙</button>
+        <div class="jam-card">
+          <span id="jamSekarang"></span>
+        </div>
+      </div>
+
+      <h1>👑 Admin - Kelola Pelanggan & Stok</h1>
+      
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat-card">💰 Total Uang: <span id="totalUang">0</span></div>
+        <div class="stat-card">📊 Total Utang: <span id="totalUtang">0</span></div>
+        <div class="stat-card">📦 Stok Password: <span id="stokTersisa">0</span></div>
+      </div>
+
+      <!-- TELEGRAM BOT -->
+      <div class="card">
+        <h2>🤖 Telegram Bot (@wifikyy_bot)</h2>
+        <p>Kirim command ke bot: <code>/status</code> , <code>/pelanggan</code> , <code>/bantuin</code></p>
+        <button id="btnSetChatId" class="btn-primary">⚙️ Setup Chat ID (Wajib 1x)</button>
+        <div id="telegramResult" class="info" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- DAFTAR PELANGGAN -->
+      <div class="card">
+        <h2>📋 DAFTAR PELANGGAN</h2>
+        <div class="form-row">
+          <input type="text" id="newNama" placeholder="Nama">
+          <input type="text" id="newPin" placeholder="PIN">
+          <button id="btnTambahPelanggan" class="btn-primary">➕ Tambah Pelanggan</button>
+        </div>
+        <div id="listPelanggan" class="pelanggan-grid"></div>
+      </div>
+
+      <!-- GUDANG STOK PASSWORD -->
+      <div class="card">
+        <h2>📦 GUDANG STOK PASSWORD (Gelembung)</h2>
+        <div class="form-row">
+          <input type="text" id="newPasswordStok" placeholder="Password WiFi baru">
+          <button id="btnTambahStok" class="btn-primary">➕ Tambah ke Stok</button>
+        </div>
+        <div id="gudangStok" class="gelembung-grid"></div>
+      </div>
+
+      <!-- RIWAYAT -->
+      <div class="card">
+        <h2>📜 Riwayat Transaksi</h2>
+        <button id="btnExportCSV" class="btn-secondary">📎 Export CSV</button>
+        <button id="btnResetSemua" class="btn-danger">⚠️ Reset Semua Data</button>
+        <div id="riwayatList" style="max-height:300px; overflow:auto; margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
